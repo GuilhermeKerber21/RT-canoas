@@ -1,17 +1,25 @@
-# Ricardo Transportes — HTML, CSS e JavaScript
+# Ricardo Transportes: HTML, CSS e JavaScript
 
-Abra index.html no navegador para visualizar. Para publicar, envie todos os arquivos desta pasta à pasta pública da hospedagem, mantendo assets/.
+Para visualizar com servidor local: `python -m http.server 8000` na pasta do projeto e abra http://localhost:8000.
+Para publicar, envie todos os arquivos desta pasta para a pasta pública da hospedagem, mantendo assets/.
 
 Não precisa instalar Node.js, React, dependências ou executar uma compilação.
 
-Arquivos:
-- index.html: conteúdo, estrutura, metadados e ícones SVG originais.
-- styles.css: CSS estático gerado dos estilos do código-fonte original, incluindo os pontos de adaptação para celular e computador. Não depende de Tailwind no navegador.
-- script.js: menu móvel, cabeçalho ao rolar, animações de entrada e ano do rodapé.
-- assets/hero-van.png: imagem da capa do site.
+## Arquivos
+- index.html: conteúdo, estrutura, metadados, dados estruturados (LocalBusiness e FAQPage) e ícones SVG.
+- styles.css: CSS estático (não depende de Tailwind no navegador), com os estilos do formulário, FAQ e acessibilidade no final.
+- script.js: menu móvel, cabeçalho, animações, van do menu, configuração do WhatsApp, formulário de orçamento e medição de cliques.
+- assets/hero-van.webp: imagem da capa (WebP, bem mais leve que o PNG anterior).
+- assets/og-image.jpg: imagem de compartilhamento (WhatsApp, Facebook, etc.), 1200x630.
+- apple-touch-icon.png, favicon.ico: ícones do site.
+- robots.txt e sitemap.xml: indexação no Google.
 
-Foram preservados os textos, links, imagem, ícones, medidas e classes da página React. O mapa incorporado depende do Google e de conexão com a internet. O endereço de Facebook continua sendo o endereço genérico presente no projeto original.
+## Antes de publicar
+1. Troque `SEUDOMINIO.com.br` pelo domínio real em index.html (canonical, og:url, og:image, twitter:image, JSON-LD), sitemap.xml e robots.txt. Use a busca global do VS Code (Ctrl+Shift+H).
+2. O número do WhatsApp e a mensagem padrão ficam no topo do bloco "Configuração central" em script.js (constante SITE). Se mudar o número, altere também o `href` de fallback e o JSON-LD no index.html.
+3. Procure por `EDITAR` em index.html: são os pontos onde vale colocar dados reais (números do "Quem somos", depoimentos, horários e pontos de embarque, link do Facebook, respostas do FAQ).
+4. Para medir cliques, descomente o bloco do Google Analytics no head e coloque seu ID. Os eventos `whatsapp_click` e `contato_click` já são enviados.
+5. Depois de publicar, teste o link no https://developers.facebook.com/tools/debug/ para atualizar o preview do WhatsApp.
 
-Referência: código-fonte src/ do ZIP. A pasta .output/ contém uma compilação diferente do código-fonte (por exemplo, 93,75% no tamanho da fonte desktop, enquanto src/styles.css define 110%). A conversão segue o código-fonte mais recente fornecido.
-
-Verificação: estrutura estática e lógica do menu, cabeçalho, animações e ano verificadas automaticamente. A comparação visual no navegador em diferentes larguras não pôde ser concluída neste ambiente; a fidelidade pixel a pixel ainda precisa dessa conferência.
+## Observações
+O site não exibe endereço nem mapa, de propósito. O JSON-LD traz apenas cidade e estado.

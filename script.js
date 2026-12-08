@@ -137,3 +137,44 @@
  window.addEventListener('load', measureRoute);
  if (document.fonts) document.fonts.ready.then(measureRoute);
  measureRoute();
+
+ // ===== Configuração central do WhatsApp (altere só aqui) =====
+ const SITE = {
+   whatsapp: '5551984461029',
+   defaultMessage: 'Olá! Gostaria de saber mais sobre o transporte universitário.'
+ };
+ const waLink = message => `https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent(message)}`;
+ document.querySelectorAll('[data-wa]').forEach(a => { a.href = waLink(SITE.defaultMessage); });
+
+ // ===== Medição de cliques (Google Analytics / GTM / Meta Pixel, se estiverem na página) =====
+ const track = (name, params = {}) => {
+   try {
+     (window.dataLayer = window.dataLayer || []).push({ event: name, ...params });
+     if (typeof window.gtag === 'function') window.gtag('event', name, params);
+     if (typeof window.fbq === 'function' && name.startsWith('whatsapp')) window.fbq('track', 'Contact');
+   } catch (_) { /* medição nunca deve quebrar o site */ }
+ };
+ document.addEventListener('click', e => {
+   const wa = e.target.closest('[data-wa]');
+   if (wa) { track('whatsapp_click', { local: wa.dataset.wa }); return; }
+   const other = e.target.closest('[data-track], a[href^="tel:"]');
+   if (other) track('contato_click', { local: other.dataset.track || 'telefone' });
+ });
+
+ // ===== Formulário: monta a mensagem e abre o WhatsApp =====
+ const quoteForm = document.getElementById('quote-form');
+ if (quoteForm) {
+   quoteForm.addEventListener('submit', e => {
+     e.preventDefault();
+     const d = new FormData(quoteForm);
+     const field = name => String(d.get(name) || '').trim();
+     const message = [
+       `Olá! Me chamo ${field('nome')} e gostaria de um orçamento de transporte universitário.`,
+       `Bairro de embarque: ${field('bairro')}`,
+       `Destino: ${field('destino')}`,
+       `Horário de entrada: ${field('horario')}`
+     ].join('\n');
+     track('whatsapp_click', { local: 'formulario' });
+     window.open(waLink(message), '_blank', 'noopener');
+   });
+ }
